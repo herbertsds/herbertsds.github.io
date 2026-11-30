@@ -69,6 +69,7 @@ small.cnt{color:#b06a00;font-weight:700;font-size:14px}
 .pass .ph img{height:140px}
 .vi img{width:100%;height:120px;object-fit:cover;border-radius:8px;margin-top:6px;display:block}
 .vi .bt2{display:flex;flex-direction:column;gap:6px}
+.body>.btns{margin-top:8px}
 </style>
 </head>
 <body>
@@ -182,7 +183,7 @@ v.forEach(([sn,sh,sq])=>{const key=n+' › '+sn,row=el('label','vi'),sc=el('inpu
 const t=el('div');t.append(el('b','',sn),el('small','',sh));
 sc.onchange=()=>{done[key]=sc.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}count()};
 if(SUBFOTO[sn])subfoto(SUBFOTO[sn],sn,t);const b2=el('div','bt2');b2.append(link('https://www.google.com/search?tbm=isch&q='+e(sn.replace(/, se estiver aberta/,'')+' '+n.replace(' (orla)','')+' Brasília'),'📷'),link('https://www.google.com/maps/search/?api=1&query='+e(sq),'📍'));row.append(sc,t,b2);vb.append(row)});body.append(vb)}
-body.append(bt);list.append(c)});
+body.prepend(bt);list.append(c)});
 count();
 document.getElementById('next').onclick=()=>{const c=document.querySelector('.stop:not(.done)');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
