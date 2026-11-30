@@ -97,7 +97,7 @@ const flow=[
 {s:['Memorial dos Povos Indígenas','pass','5 min · 400 m','3 min','8h58','Prédio de Niemeyer em espiral, em frente ao Memorial JK.','-15.784919,-47.91138','Memorial JK']},
 {s:['Memorial JK','main','4 min · 250 m','15 min, com a Praça do Cruzeiro','9h05','Estátua de JK no alto do pedestal curvo. Praça do Cruzeiro ao lado.','-15.784206,-47.913354']},
 {r:'museu',n:1,de:'Memorial JK',t:'10 a 15 min'},
-{alt:['OU 🚶 ir a pé até o Museu Nacional','cerca de 4,5 a 5 km · 1h · quase sem sombra','Chegada por volta de 10h20 em vez de 9h35. Os horários seguintes atrasam uns 45 min e você chega ao hotel perto de 13h40.',M+e('Museu Nacional da República, Brasília'),'🚶 Navegar a pé até o Museu']},
+{alt:['OU 🚶 ir a pé até o Museu Nacional','cerca de 4,5 a 5 km · 1h · quase sem sombra','Chegada por volta de 10h20 em vez de 9h35. Os horários seguintes atrasam uns 45 min e você chega ao hotel perto de 13h00.',M+e('Museu Nacional da República, Brasília'),'🚶 Navegar a pé até o Museu']},
 {h:'Manhã · a pé · 9h35–11h35'},
 {s:['Museu Nacional','main',null,'10 min','9h35','Cúpula branca de Niemeyer com rampa externa curva.','-15.797306,-47.878135']},
 {s:['Biblioteca Nacional','pass','2 min · 150 m','2 min','9h47','Prédio retangular ao lado do Museu, do mesmo conjunto.','Biblioteca Nacional de Brasília','Catedral']},
@@ -109,17 +109,15 @@ const flow=[
 {s:['Palácio do Planalto','pass','5 min · 350 m','3 min','11h05','Sede da Presidência, com a rampa e as colunas finas.','Palácio do Planalto, Brasília','Praça dos Três Poderes']},
 {s:['Praça dos Três Poderes','main','2 min · 150 m','20 a 30 min','11h10','Os Candangos, Panteão da Pátria, Pombal e o mastro da bandeira. Há obras em parte da praça.','-15.800669,-47.861281']},
 {s:['STF','pass','3 min · 200 m','3 min','11h33','Supremo Tribunal Federal. A área em frente está em obras.','Supremo Tribunal Federal, Brasília','Uber para o Alvorada']},
-{h:'Fim da manhã · Uber · 11h35–12h55'},
+{h:'Fim da manhã · Uber · 11h35–12h15'},
 {r:'alvorada',n:2,de:'STF / Praça dos Três Poderes',t:'10 a 15 min'},
 {s:['Palácio da Alvorada','main',null,'10 min','11h50','Colunas, gramado e espelho d\'água, só por fora.','-15.792617,-47.82213']},
-{r:'jk',n:3,de:'Palácio da Alvorada',t:'cerca de 15 min'},
-{s:['Ponte JK (orla)','main',null,'20 min, ou almoce por lá','12h15','Os três arcos sobre o Lago Paranoá. A orla tem calçadão e restaurantes.','-15.819767,-47.834405']},
-{r:'hotel',n:4,de:'Ponte JK (orla)',t:'15 a 20 min · chegada por volta de 12h55'},
+{r:'hotel',n:3,de:'Palácio da Alvorada',t:'15 a 20 min · chegada por volta de 12h15'},
 {h:'Fim da tarde · saída do hotel 16h30'},
 {s:['Santuário Dom Bosco','main','25 min · 2 km','20 min','16h55','Fachada de arcos pontiagudos. Por dentro, os vitrais azuis (aberto até 20h, segundo o Google).','-15.800682,-47.894656']},
-{r:'pontao',n:5,de:'Santuário Dom Bosco',t:'cerca de 15 min'},
-{s:['Pontão do Lago Sul','main',null,'até o pôr do sol (~18h30)','17h30','Calçadão à beira do lago, com bares e restaurantes.','-15.826346,-47.873441']},
-{r:'hotel',n:6,de:'Pontão do Lago Sul',t:'15 a 20 min'},
+{r:'pontao',n:4,de:'Santuário Dom Bosco',t:'cerca de 15 min'},
+{s:['Pontão do Lago Sul','main',null,'até o pôr do sol (~18h30)','17h30','Calçadão à beira do lago, com bares e restaurantes. Daqui se vê a Ponte JK.','-15.826346,-47.873441']},
+{r:'hotel',n:5,de:'Pontão do Lago Sul',t:'15 a 20 min'},
 {alt:['OU 🚗 Eixo Monumental iluminado (dica do guia)','Uber para o Congresso em vez do hotel','Endereço: Praça dos Três Poderes, Zona Cívico-Administrativa. Fique o tempo que quiser e depois chame outro Uber para o hotel (botão acima).',uber(A.congresso),'🚗 Abrir o Uber para o Congresso','uber']}];
 const VER={
 'Teatro Nacional':[['Relevos de Athos Bulcão','nas fachadas laterais da pirâmide','Teatro Nacional Cláudio Santoro'],['Rodoviária do Plano Piloto','no caminho para a Torre: o cruzamento dos dois eixos, o "centro" do avião','Rodoviária do Plano Piloto, Brasília']],
@@ -138,9 +136,8 @@ const VER={
 'Praça dos Três Poderes':[['Os Candangos','as duas figuras de bronze, homenagem aos trabalhadores','Os Candangos, Praça dos Três Poderes'],['Panteão da Pátria','prédio branco em forma de pomba','Panteão da Pátria, Brasília'],['Pombal','a escultura de concreto em forma de pregador','Pombal, Praça dos Três Poderes'],['Mastro da Bandeira','a bandeira gigante do Brasil','Mastro da Bandeira, Praça dos Três Poderes'],['Museu da Cidade','com a cabeça de JK esculpida na fachada','Museu Histórico de Brasília'],['Espaço Lúcio Costa','maquete do Plano Piloto, no subsolo (pode estar fechado)','Espaço Lúcio Costa, Brasília'],['Casa de Chá','pequena construção sob a praça','Casa de Chá, Praça dos Três Poderes']],
 'STF':[['Estátua A Justiça','mulher sentada com a espada, em frente; pode estar coberta pelas obras','Supremo Tribunal Federal, Brasília']],
 'Palácio da Alvorada':[['Colunas do Alvorada','o símbolo de Brasília','Palácio da Alvorada'],['Escultura As Iaras','no espelho d\'água, se der para ver do portão','Palácio da Alvorada'],['Capela do Alvorada','pequena capela ao lado do palácio','Palácio da Alvorada']],
-'Ponte JK (orla)':[['Os três arcos','a melhor foto é da orla','Ponte JK, Brasília'],['Calçadão da orla','deck e restaurantes','Orla da Ponte JK, Brasília']],
 'Santuário Dom Bosco':[['Vitrais azuis','por dentro, cobrem as paredes','Santuário Dom Bosco'],['Lustre de cristal','no centro da nave','Santuário Dom Bosco']],
-'Pontão do Lago Sul':[['Pôr do sol sobre o lago','por volta de 18h30','Pontão do Lago Sul'],['Calçadão e deck','bares e restaurantes','Pontão do Lago Sul']]};
+'Pontão do Lago Sul':[['Ponte JK ao longe','os três arcos sobre o lago, a uns 4 km','Ponte JK, Brasília'],['Pôr do sol sobre o lago','por volta de 18h30','Pontão do Lago Sul'],['Calçadão e deck','bares e restaurantes','Pontão do Lago Sul']]};
 const FOTO={'Teatro Nacional':['Teatro_Nacional_Cláudio_Santoro'],'Torre de TV e letreiro':['Torre_de_TV_de_Brasília'],'Estádio Mané Garrincha':['Estádio_Nacional_de_Brasília_Mané_Garrincha'],'Palácio do Buriti':['Palácio_do_Buriti'],'Memorial dos Povos Indígenas':['Memorial_dos_Povos_Indígenas'],'Memorial JK':['Memorial_JK'],'Museu Nacional':['Museu_Nacional_Honestino_Guimarães','Museu_Nacional_da_República'],'Biblioteca Nacional':['Biblioteca_Nacional_de_Brasília'],'Catedral':['Catedral_Metropolitana_de_Brasília'],'Esplanada dos Ministérios':['Esplanada_dos_Ministérios'],'Itamaraty':['Palácio_Itamaraty'],'Palácio da Justiça':['Palácio_da_Justiça_(Brasília)'],'Congresso Nacional':['Palácio_do_Congresso_Nacional','Congresso_Nacional_do_Brasil'],'Palácio do Planalto':['Palácio_do_Planalto'],'Praça dos Três Poderes':['Praça_dos_Três_Poderes'],'STF':['Palácio_do_Supremo_Tribunal_Federal'],'Palácio da Alvorada':['Palácio_da_Alvorada'],'Ponte JK (orla)':['Ponte_Juscelino_Kubitschek'],'Santuário Dom Bosco':['Santuário_Dom_Bosco'],'Pontão do Lago Sul':['Pontão_do_Lago_Sul']};
 function foto(n,ph){const g=link('https://www.google.com/search?tbm=isch&q='+e(n.replace(' (orla)','')+' Brasília'),'📷 Ver fotos de '+n+' (Google Imagens)');ph.append(g);
 const t=FOTO[n];if(!t||typeof fetch==='undefined')return;
