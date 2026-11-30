@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roteiro Brasília 30/11</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14663f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f2ec;--card:#fff;--tx:#1d232a;--mut:#5d6670;--ac:#14663f;--ub:#111;--ln:#e0dcd2}
+@media (prefers-color-scheme:dark){:root{--bg:#111416;--card:#1b2024;--tx:#eef0f2;--mut:#a3adb6;--ac:#2e9e68;--ub:#3a4148;--ln:#2c343a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--ln);z-index:2}
+h1{font-size:19px;margin:0 0 6px}
+progress{width:100%;height:8px;accent-color:var(--ac)}
+#count{font-size:13px;color:var(--mut)}
+main{max-width:560px;margin:auto;padding:0 12px 32px}
+h2{font-size:15px;margin:22px 4px 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px}
+label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--ac)}
+b{font-size:17px}
+small{display:block;color:var(--mut);font-size:13px}
+p{margin:8px 0}
+.done{opacity:.5}
+.stop{scroll-margin-top:150px}
+.tips{background:#fff8dc;color:#111}
+.tips p{margin:4px 0}
+#next{margin-top:6px;background:var(--ac);color:#fff;border:0}
+.done b{text-decoration:line-through}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+a{flex:1;text-align:center;text-decoration:none;color:#fff;background:var(--ac);border-radius:10px;padding:11px 8px;font-weight:600}
+a.uber{background:var(--ub)}
+a.leg{display:block;margin-bottom:10px}
+.ride{display:block;background:#ffd23f;color:#111;border:3px solid #111;border-radius:16px;padding:16px 14px;margin:16px 0}
+.ride strong{display:block;font-size:24px;letter-spacing:.02em}
+.ride span{display:block;font-size:19px;margin:4px 0}
+.ride em{display:block;font-style:normal;font-size:14px;margin-top:6px}
+.ride{text-align:center}
+.addr{background:#fff;border-radius:8px;padding:10px;font-size:18px;font-weight:700;margin:8px 0;user-select:all}
+.ride a{display:block;background:#111;margin-top:8px;font-size:18px}
+button{width:100%;margin-top:8px;padding:11px;border-radius:10px;border:2px solid #111;background:#fff;color:#111;font:600 15px system-ui}
+</style>
+</head>
+<body>
+<header><h1>Brasília por fora · seg. 30/11</h1><progress id="bar" value="0" max="12"></progress><div id="count"></div><button id="next">➡️ Próxima parada</button></header>
+<main id="list"></main>
+<script>
+const M='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=';
+const e=encodeURIComponent;
+const walk=(d,w)=>M+e(d)+'&waypoints='+e(w.join('|'));
+const A={
+museu:['Museu Nacional','Eixo Monumental, SCTS Lote 2, Brasília - DF',-15.797306,-47.878135],
+alvorada:['Palácio da Alvorada','Zona Cívico-Administrativa, Palácio da Alvorada, Brasília - DF, 70150-903',-15.792617,-47.82213],
+jk:['JK Shore (Ponte JK)','Setor de Clubes Esportivos Sul, Trecho 2, Asa Sul, Brasília - DF',-15.819767,-47.834405],
+congresso:['Congresso Nacional','Praça dos Três Poderes, Zona Cívico-Administrativa, Brasília - DF',-15.7997,-47.8641],
+hotel:['Hotel (BSB Stay Flats)','SHN Quadra 1, Bloco D, Área Especial A, Brasília - DF, 70701-040',-15.789737,-47.885113],
+pontao:['Pontão do Lago Sul','SHIS QL 10, 1/30, Lago Sul, Brasília - DF, 71630-115',-15.826346,-47.873441]};
+const flow=[
+{tips:['☀️ Hoje: máx. 31 °C, chance de chuva de 10%. Água, protetor, boné e óculos escuros.','👟 Tênis confortável: são uns 6 km a pé de manhã.','🌇 Pôr do sol por volta de 18h30.','🚌 Feriado distrital: ônibus e metrô gratuitos (Vai de Graça).']},
+{h:'Manhã · a pé · 7h30–9h15'},
+{leg:walk('Memorial JK Brasília',['Teatro Nacional Cláudio Santoro Brasília','Torre de TV de Brasília','Estádio Mané Garrincha Brasília'])},
+{s:['Teatro Nacional','7h36 · 5 min · 450 m do hotel','Pirâmide de Niemeyer com os relevos de Athos Bulcão nas laterais.',-15.791896,-47.881288]},
+{s:['Torre de TV e letreiro','7h55 · 15 min · 1,2 km','Torre, letreiro "Eu Amo Brasília" e vista do Eixo Monumental.',-15.790967,-47.891932]},
+{s:['Estádio Mané Garrincha','8h25 · 10 min · 1,2 km','Anel de colunas altas ao redor da arena.',-15.78356,-47.899245]},
+{s:['Memorial JK e Memorial dos Povos Indígenas','9h00 · 15 min · 1,8 km','No caminho, o Palácio do Buriti (sede do GDF). No Memorial JK, a estátua no pedestal curvo. Em frente, o Memorial dos Povos Indígenas, de Niemeyer, em forma de espiral.',-15.784206,-47.913354]},
+{r:'museu',n:1,de:'Memorial JK',t:'10 a 15 min'},
+{alt:['OU 🚶 ir a pé até o Museu Nacional','cerca de 4,5 a 5 km · 1h · quase sem sombra','Chegada por volta de 10h15 em vez de 9h30. Os horários seguintes atrasam uns 45 min e você chega ao hotel perto de 13h00.',M+e('Museu Nacional da República Brasília'),'🚶 Abrir caminhada no Maps']},
+{h:'Manhã · a pé · 9h30–11h15'},
+{leg:walk('Praça dos Três Poderes Brasília',['Catedral Metropolitana de Brasília','Palácio Itamaraty Brasília','Congresso Nacional Brasília'])},
+{s:['Museu Nacional','9h30 · 10 min','Cúpula branca com rampa externa. Biblioteca Nacional ao lado.',-15.797306,-47.878135]},
+{s:['Catedral','9h45 · 15 min · 300 m','16 colunas curvas, os quatro evangelistas e o campanário.',-15.798297,-47.875547]},
+{s:['Itamaraty','10h15 · 10 min · 1,1 km','Arcos, espelho d\'água e escultura Meteoro. Palácio da Justiça, com as cascatas, do outro lado.',-15.800679,-47.867297]},
+{s:['Congresso Nacional','10h30 · 10 min · 400 m','Torres gêmeas. Cúpula virada para baixo: Senado. Para cima: Câmara.',-15.7997,-47.8641]},
+{s:['Praça dos Três Poderes','10h45 · 30 min · 350 m','Planalto, STF, Os Candangos, Panteão da Pátria e mastro da bandeira. Há obras no lado do STF.',-15.800669,-47.861281]},
+{r:'alvorada',n:2,de:'Praça dos Três Poderes',t:'10 a 15 min'},
+{alt:['OU 🚗 juntar os Uber 2 e 3 numa corrida só','Destino: Hotel · paradas: Alvorada e Ponte JK','Peça o Uber para o hotel e adicione as duas paradas (botão +), com uns 5 min em cada para fotos. Economiza uma chamada, mas o motorista espera e o tempo pode ser cobrado.',null,null]},
+{s:['Palácio da Alvorada','11h30 · 10 min','Colunas, gramado e espelho d\'água, só por fora.',-15.792617,-47.82213]},
+{r:'hotel',n:3,de:'Palácio da Alvorada',t:'chegada por volta de 12h15',stop:'jk'},
+{s:['Ponte JK (parada no caminho)','11h55 · foto rápida','Os três arcos sobre o Lago Paranoá. O carro espera pouco.',-15.819767,-47.834405]},
+{h:'Fim da tarde'},
+{leg:M+e('Santuário Dom Bosco Brasília')},
+{s:['Santuário Dom Bosco','Saia do hotel 16h30 · cerca de 2 km a pé','Fachada de arcos pontiagudos e vitrais azuis por dentro.',-15.800682,-47.894656]},
+{r:'pontao',n:4,de:'Santuário Dom Bosco',t:'cerca de 15 min'},
+{s:['Pontão do Lago Sul','17h30 · até o pôr do sol','Calçadão à beira do lago, com bares e restaurantes.',-15.826346,-47.873441]},
+{r:'hotel',n:5,de:'Pontão do Lago Sul',t:'15 a 20 min',stop:'congresso',opt:'para ver o Eixo Monumental iluminado (dica do guia)'}];
+const TOTAL=flow.filter(x=>x.s).length;
+const KEY='bsb3011';let done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){}
+const list=document.getElementById('list');
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
+function link(href,text,cls){const a=el('a',cls,text);a.href=href;a.target='_blank';a.rel='noopener';return a}
+function copy(text,label){const b=el('button','',label);b.onclick=()=>{try{navigator.clipboard.writeText(text).then(()=>b.textContent='✓ Copiado',()=>b.textContent='Toque no endereço para copiar')}catch(x){b.textContent='Toque no endereço para copiar'}};return b}
+function uber([n,end,la,lo]){return 'https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Blatitude%5D='+la+'&dropoff%5Blongitude%5D='+lo+'&dropoff%5Bnickname%5D='+e(n)+'&dropoff%5Bformatted_address%5D='+e(end)}
+function ride(x){const d=A[x.r],c=el('div','ride');
+c.append(el('strong','','🚗 UBER '+x.n+' de 5'),el('span','','Para: '+d[0]),el('div','addr',d[1]),copy(d[1],'Copiar endereço do destino'));
+if(x.stop){const p=A[x.stop];c.append(el('em','',(x.opt?'OPCIONAL: ':'')+'Adicione uma PARADA no app (botão +): '+p[0]+(x.opt?', '+x.opt:'')),el('div','addr',p[1]),copy(p[1],'Copiar endereço da parada'))}
+c.append(link(uber(d),'Abrir o Uber'),el('em','','Saindo de: '+x.de+' · '+x.t));return c}
+function count(){const n=Object.values(done).filter(Boolean).length;const bar=document.getElementById('bar');bar.max=TOTAL;bar.value=n;document.getElementById('count').textContent=n+' de '+TOTAL+' vistos'}
+let i=0;
+flow.forEach(x=>{
+if(x.h)return list.append(el('h2','',x.h));
+if(x.leg)return list.append(link(x.leg,'🚶 Abrir o trecho a pé no Maps','leg'));
+if(x.r)return list.append(ride(x));
+if(x.tips){const c=el('div','card tips');x.tips.forEach(t=>c.append(el('p','',t)));return list.append(c)}
+if(x.alt){const [ti,su,tx,hr,lb]=x.alt,c=el('div','card');c.append(el('b','',ti),el('small','',su),el('p','',tx));if(hr){const bt=el('div','btns');bt.append(link(hr,lb));c.append(bt)}return list.append(c)}
+const [n,t,d,la,lo]=x.s;
+const id=n;const c=el('div','card stop'+(done[id]?' done':''));
+const l=el('label'),cb=el('input');cb.type='checkbox';cb.checked=!!done[id];
+const box=el('div');box.append(el('b','',(++i)+'. '+n),el('small','',t));l.append(cb,box);
+cb.onchange=()=>{done[id]=cb.checked;c.classList.toggle('done',cb.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}count()};
+const bt=el('div','btns');bt.append(link('https://www.google.com/maps/search/?api=1&query='+la+','+lo,'📍 Ver no Maps'));
+c.append(l,el('p','',d),bt);list.append(c)});
+count();
+document.getElementById('next').onclick=()=>{const c=document.querySelector('.stop:not(.done)');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
