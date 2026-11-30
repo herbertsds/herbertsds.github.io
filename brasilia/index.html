@@ -61,7 +61,7 @@ congresso:['Congresso Nacional','Praça dos Três Poderes, Zona Cívico-Administ
 hotel:['Hotel (BSB Stay Flats)','SHN Quadra 1, Bloco D, Área Especial A, Brasília - DF, 70701-040',-15.789737,-47.885113],
 pontao:['Pontão do Lago Sul','SHIS QL 10, 1/30, Lago Sul, Brasília - DF, 71630-115',-15.826346,-47.873441]};
 const flow=[
-{tips:['☀️ Hoje: máx. 31 °C, chance de chuva de 10%. Água, protetor, boné e óculos escuros.','👟 Tênis confortável: são uns 6 km a pé de manhã.','🌇 Pôr do sol por volta de 18h30.','🚌 Feriado distrital: ônibus e metrô gratuitos (Vai de Graça).']},
+{tips:['🚗 Todo Uber é só de ida: fique o tempo que quiser em cada lugar.','☀️ Hoje: máx. 31 °C, chance de chuva de 10%. Água, protetor, boné e óculos escuros.','👟 Tênis confortável: são uns 6 km a pé de manhã.','🌇 Pôr do sol por volta de 18h30.','🚌 Feriado distrital: ônibus e metrô gratuitos (Vai de Graça).']},
 {h:'Manhã · a pé · 7h30–9h15'},
 {leg:walk('Memorial JK Brasília',['Teatro Nacional Cláudio Santoro Brasília','Torre de TV de Brasília','Estádio Mané Garrincha Brasília'])},
 {s:['Teatro Nacional','7h36 · 5 min · 450 m do hotel','Pirâmide de Niemeyer com os relevos de Athos Bulcão nas laterais.',-15.791896,-47.881288]},
@@ -69,7 +69,7 @@ const flow=[
 {s:['Estádio Mané Garrincha','8h25 · 10 min · 1,2 km','Anel de colunas altas ao redor da arena.',-15.78356,-47.899245]},
 {s:['Memorial JK e Memorial dos Povos Indígenas','9h00 · 15 min · 1,8 km','No caminho, o Palácio do Buriti (sede do GDF). No Memorial JK, a estátua no pedestal curvo. Em frente, o Memorial dos Povos Indígenas, de Niemeyer, em forma de espiral.',-15.784206,-47.913354]},
 {r:'museu',n:1,de:'Memorial JK',t:'10 a 15 min'},
-{alt:['OU 🚶 ir a pé até o Museu Nacional','cerca de 4,5 a 5 km · 1h · quase sem sombra','Chegada por volta de 10h15 em vez de 9h30. Os horários seguintes atrasam uns 45 min e você chega ao hotel perto de 13h00.',M+e('Museu Nacional da República Brasília'),'🚶 Abrir caminhada no Maps']},
+{alt:['OU 🚶 ir a pé até o Museu Nacional','cerca de 4,5 a 5 km · 1h · quase sem sombra','Chegada por volta de 10h15 em vez de 9h30. Os horários seguintes atrasam uns 45 min e você chega ao hotel perto de 13h25.',M+e('Museu Nacional da República Brasília'),'🚶 Abrir caminhada no Maps']},
 {h:'Manhã · a pé · 9h30–11h15'},
 {leg:walk('Praça dos Três Poderes Brasília',['Catedral Metropolitana de Brasília','Palácio Itamaraty Brasília','Congresso Nacional Brasília'])},
 {s:['Museu Nacional','9h30 · 10 min','Cúpula branca com rampa externa. Biblioteca Nacional ao lado.',-15.797306,-47.878135]},
@@ -77,18 +77,20 @@ const flow=[
 {s:['Itamaraty','10h15 · 10 min · 1,1 km','Arcos, espelho d\'água e escultura Meteoro. Palácio da Justiça, com as cascatas, do outro lado.',-15.800679,-47.867297]},
 {s:['Congresso Nacional','10h30 · 10 min · 400 m','Torres gêmeas. Cúpula virada para baixo: Senado. Para cima: Câmara.',-15.7997,-47.8641]},
 {s:['Praça dos Três Poderes','10h45 · 30 min · 350 m','Planalto, STF, Os Candangos, Panteão da Pátria e mastro da bandeira. Há obras no lado do STF.',-15.800669,-47.861281]},
+{h:'Fim da manhã · Uber · 11h15–12h40'},
 {r:'alvorada',n:2,de:'Praça dos Três Poderes',t:'10 a 15 min'},
-{alt:['OU 🚗 juntar os Uber 2 e 3 numa corrida só','Destino: Hotel · paradas: Alvorada e Ponte JK','Peça o Uber para o hotel e adicione as duas paradas (botão +), com uns 5 min em cada para fotos. Economiza uma chamada, mas o motorista espera e o tempo pode ser cobrado.',null,null]},
 {s:['Palácio da Alvorada','11h30 · 10 min','Colunas, gramado e espelho d\'água, só por fora.',-15.792617,-47.82213]},
-{r:'hotel',n:3,de:'Palácio da Alvorada',t:'chegada por volta de 12h15',stop:'jk'},
-{s:['Ponte JK (parada no caminho)','11h55 · foto rápida','Os três arcos sobre o Lago Paranoá. O carro espera pouco.',-15.819767,-47.834405]},
+{r:'jk',n:3,de:'Palácio da Alvorada',t:'cerca de 15 min'},
+{s:['Ponte JK (orla)','11h55 · o tempo que quiser','Os três arcos sobre o Lago Paranoá. A orla tem calçadão e restaurantes, se quiser almoçar por aqui.',-15.819767,-47.834405]},
+{r:'hotel',n:4,de:'Ponte JK (orla)',t:'15 a 20 min · chegada por volta de 12h40 se ficar 20 min'},
 {h:'Fim da tarde'},
 {leg:M+e('Santuário Dom Bosco Brasília')},
 {s:['Santuário Dom Bosco','Saia do hotel 16h30 · cerca de 2 km a pé','Fachada de arcos pontiagudos e vitrais azuis por dentro.',-15.800682,-47.894656]},
-{r:'pontao',n:4,de:'Santuário Dom Bosco',t:'cerca de 15 min'},
+{r:'pontao',n:5,de:'Santuário Dom Bosco',t:'cerca de 15 min'},
 {s:['Pontão do Lago Sul','17h30 · até o pôr do sol','Calçadão à beira do lago, com bares e restaurantes.',-15.826346,-47.873441]},
-{r:'hotel',n:5,de:'Pontão do Lago Sul',t:'15 a 20 min',stop:'congresso',opt:'para ver o Eixo Monumental iluminado (dica do guia)'}];
-const TOTAL=flow.filter(x=>x.s).length;
+{r:'hotel',n:6,de:'Pontão do Lago Sul',t:'15 a 20 min'},
+{alt:['OU 🚗 Eixo Monumental iluminado (dica do guia)','Uber para o Congresso em vez do hotel','Endereço: Praça dos Três Poderes, Zona Cívico-Administrativa. Fique o tempo que quiser e depois chame outro Uber para o hotel (botão acima).',uber(A.congresso),'🚗 Abrir o Uber para o Congresso','uber']}];
+const TOTAL=flow.filter(x=>x.s).length,RIDES=flow.filter(x=>x.r).length;
 const KEY='bsb3011';let done={};
 try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){}
 const list=document.getElementById('list');
@@ -97,7 +99,7 @@ function link(href,text,cls){const a=el('a',cls,text);a.href=href;a.target='_bla
 function copy(text,label){const b=el('button','',label);b.onclick=()=>{try{navigator.clipboard.writeText(text).then(()=>b.textContent='✓ Copiado',()=>b.textContent='Toque no endereço para copiar')}catch(x){b.textContent='Toque no endereço para copiar'}};return b}
 function uber([n,end,la,lo]){return 'https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Blatitude%5D='+la+'&dropoff%5Blongitude%5D='+lo+'&dropoff%5Bnickname%5D='+e(n)+'&dropoff%5Bformatted_address%5D='+e(end)}
 function ride(x){const d=A[x.r],c=el('div','ride');
-c.append(el('strong','','🚗 UBER '+x.n+' de 5'),el('span','','Para: '+d[0]),el('div','addr',d[1]),copy(d[1],'Copiar endereço do destino'));
+c.append(el('strong','','🚗 UBER '+x.n+' de '+RIDES),el('span','','Para: '+d[0]),el('div','addr',d[1]),copy(d[1],'Copiar endereço do destino'));
 if(x.stop){const p=A[x.stop];c.append(el('em','',(x.opt?'OPCIONAL: ':'')+'Adicione uma PARADA no app (botão +): '+p[0]+(x.opt?', '+x.opt:'')),el('div','addr',p[1]),copy(p[1],'Copiar endereço da parada'))}
 c.append(link(uber(d),'Abrir o Uber'),el('em','','Saindo de: '+x.de+' · '+x.t));return c}
 function count(){const n=Object.values(done).filter(Boolean).length;const bar=document.getElementById('bar');bar.max=TOTAL;bar.value=n;document.getElementById('count').textContent=n+' de '+TOTAL+' vistos'}
@@ -107,7 +109,7 @@ if(x.h)return list.append(el('h2','',x.h));
 if(x.leg)return list.append(link(x.leg,'🚶 Abrir o trecho a pé no Maps','leg'));
 if(x.r)return list.append(ride(x));
 if(x.tips){const c=el('div','card tips');x.tips.forEach(t=>c.append(el('p','',t)));return list.append(c)}
-if(x.alt){const [ti,su,tx,hr,lb]=x.alt,c=el('div','card');c.append(el('b','',ti),el('small','',su),el('p','',tx));if(hr){const bt=el('div','btns');bt.append(link(hr,lb));c.append(bt)}return list.append(c)}
+if(x.alt){const [ti,su,tx,hr,lb,cl]=x.alt,c=el('div','card');c.append(el('b','',ti),el('small','',su),el('p','',tx));if(hr){const bt=el('div','btns');bt.append(link(hr,lb,cl));c.append(bt)}return list.append(c)}
 const [n,t,d,la,lo]=x.s;
 const id=n;const c=el('div','card stop'+(done[id]?' done':''));
 const l=el('label'),cb=el('input');cb.type='checkbox';cb.checked=!!done[id];
