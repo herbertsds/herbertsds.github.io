@@ -49,6 +49,15 @@ button{width:100%;margin-top:8px;padding:11px;border-radius:10px;border:2px soli
 .tag{display:inline-block;background:#e8e3d6;color:#5d4a00;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;margin:4px 0}
 .pass .btns a{background:#5d6670}
 a.uber{background:var(--ub)}
+.ver{background:#fff3c4;color:#111;border-left:6px solid #e0a800;border-radius:10px;padding:8px 10px;margin:8px 0}
+.vh{font-weight:800;font-size:14px;margin-bottom:2px}
+.vi{gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ead9a0}
+.vi input{width:22px;height:22px}
+.vi>div{flex:1}
+.vi b{font-size:15px}
+.vi small{color:#5a4a1a}
+.vi a{flex:none;background:#fff;color:#111;border:1px solid #999;padding:6px 10px;font-size:15px}
+small.cnt{color:#b06a00;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -74,7 +83,7 @@ const flow=[
 {s:['Estádio Mané Garrincha','main','17 min · 1,3 km','10 min','8h28','Anel de colunas altas ao redor da arena.','-15.78356,-47.899245']},
 {s:['Palácio do Buriti','pass','13 min · 1 km','2 min, só uma foto','8h51','Sede do governo do DF, com a escultura da loba romana na frente.','-15.784428,-47.908048','Memorial JK']},
 {s:['Memorial dos Povos Indígenas','pass','5 min · 400 m','3 min','8h58','Prédio de Niemeyer em espiral, em frente ao Memorial JK.','-15.784919,-47.91138','Memorial JK']},
-{s:['Memorial JK','main','4 min · 250 m','15 min','9h05','Estátua de JK no alto do pedestal curvo. Praça do Cruzeiro ao lado.','-15.784206,-47.913354']},
+{s:['Memorial JK','main','4 min · 250 m','15 min, com a Praça do Cruzeiro','9h05','Estátua de JK no alto do pedestal curvo. Praça do Cruzeiro ao lado.','-15.784206,-47.913354']},
 {r:'museu',n:1,de:'Memorial JK',t:'10 a 15 min'},
 {alt:['OU 🚶 ir a pé até o Museu Nacional','cerca de 4,5 a 5 km · 1h · quase sem sombra','Chegada por volta de 10h20 em vez de 9h35. Os horários seguintes atrasam uns 45 min e você chega ao hotel perto de 13h40.',M+e('Museu Nacional da República, Brasília'),'🚶 Navegar a pé até o Museu']},
 {h:'Manhã · a pé · 9h35–11h35'},
@@ -86,7 +95,7 @@ const flow=[
 {s:['Palácio da Justiça','pass','6 min · 400 m','3 min','10h42','Do outro lado da Esplanada, com as cascatas entre os arcos.','Palácio da Justiça, Brasília','Congresso Nacional']},
 {s:['Congresso Nacional','main','5 min · 400 m','10 min','10h50','Torres gêmeas. Cúpula virada para baixo: Senado. Para cima: Câmara.','-15.7997,-47.8641']},
 {s:['Palácio do Planalto','pass','5 min · 350 m','3 min','11h05','Sede da Presidência, com a rampa e as colunas finas.','Palácio do Planalto, Brasília','Praça dos Três Poderes']},
-{s:['Praça dos Três Poderes','main','2 min · 150 m','20 min','11h10','Os Candangos, Panteão da Pátria, Pombal e o mastro da bandeira. Há obras em parte da praça.','-15.800669,-47.861281']},
+{s:['Praça dos Três Poderes','main','2 min · 150 m','20 a 30 min','11h10','Os Candangos, Panteão da Pátria, Pombal e o mastro da bandeira. Há obras em parte da praça.','-15.800669,-47.861281']},
 {s:['STF','pass','3 min · 200 m','3 min','11h33','Supremo Tribunal Federal. A área em frente está em obras.','Supremo Tribunal Federal, Brasília','Uber para o Alvorada']},
 {h:'Fim da manhã · Uber · 11h35–12h55'},
 {r:'alvorada',n:2,de:'STF / Praça dos Três Poderes',t:'10 a 15 min'},
@@ -100,6 +109,27 @@ const flow=[
 {s:['Pontão do Lago Sul','main',null,'até o pôr do sol (~18h30)','17h30','Calçadão à beira do lago, com bares e restaurantes.','-15.826346,-47.873441']},
 {r:'hotel',n:6,de:'Pontão do Lago Sul',t:'15 a 20 min'},
 {alt:['OU 🚗 Eixo Monumental iluminado (dica do guia)','Uber para o Congresso em vez do hotel','Endereço: Praça dos Três Poderes, Zona Cívico-Administrativa. Fique o tempo que quiser e depois chame outro Uber para o hotel (botão acima).',uber(A.congresso),'🚗 Abrir o Uber para o Congresso','uber']}];
+const VER={
+'Teatro Nacional':[['Relevos de Athos Bulcão','nas fachadas laterais da pirâmide','Teatro Nacional Cláudio Santoro'],['Rodoviária do Plano Piloto','no caminho para a Torre: o cruzamento dos dois eixos, o "centro" do avião','Rodoviária do Plano Piloto, Brasília']],
+'Torre de TV e letreiro':[['Letreiro "Eu Amo Brasília"','ao pé da torre','Eu Amo Brasília, Torre de TV'],['Fonte da Torre e jardins de Burle Marx','em frente à torre','Fonte Luminosa da Torre de TV, Brasília'],['Feira da Torre','artesanato e comida; cedo deve estar fechada','Feira da Torre de TV, Brasília'],['Centro de Convenções Ulysses Guimarães','ao lado, do outro lado da via','Centro de Convenções Ulysses Guimarães'],['Planetário de Brasília','ao lado, o prédio com cúpula','Planetário de Brasília']],
+'Estádio Mané Garrincha':[['Anel de colunas','dê uma volta curta pela esplanada do estádio','Estádio Mané Garrincha'],['Ginásio Nilson Nelson','ao lado, no mesmo complexo esportivo','Ginásio Nilson Nelson']],
+'Palácio do Buriti':[['Loba romana','réplica da escultura de Roma, na praça em frente','Praça do Buriti, Brasília'],['Palmeira buriti','a que dá nome à praça','Praça do Buriti, Brasília']],
+'Memorial dos Povos Indígenas':[['Espiral branca','o prédio inteiro é uma rampa em espiral','Memorial dos Povos Indígenas']],
+'Memorial JK':[['Estátua de JK','no alto do pedestal curvo','Memorial JK'],['Praça do Cruzeiro','ao lado: a cruz onde foi rezada a primeira missa de Brasília, em 1957, com vista do Eixo até o Congresso','Praça do Cruzeiro, Brasília']],
+'Museu Nacional':[['Rampa externa','sai da cúpula e contorna o prédio','Museu Nacional da República']],
+'Catedral':[['Os quatro evangelistas','esculturas de bronze na entrada','Catedral de Brasília'],['Campanário','a torre do sino, ao lado da nave','Catedral de Brasília'],['Batistério','construção oval ao lado da nave','Catedral de Brasília'],['Interior, se estiver aberta','anjos suspensos e vitrais','Catedral de Brasília']],
+'Esplanada dos Ministérios':[['Blocos dos ministérios','prédios iguais em fila dos dois lados do gramado','Esplanada dos Ministérios']],
+'Itamaraty':[['Escultura Meteoro','no espelho d\'água em frente','Palácio Itamaraty'],['Jardim aquático de Burle Marx','plantas no espelho d\'água','Palácio Itamaraty']],
+'Palácio da Justiça':[['Cascatas','água caindo entre os arcos da fachada (quando ligadas)','Palácio da Justiça, Brasília']],
+'Congresso Nacional':[['Cúpula do Senado','a virada para baixo','Senado Federal'],['Cúpula da Câmara','a virada para cima','Câmara dos Deputados'],['Torres gêmeas','unidas por uma passarela, formando um H','Congresso Nacional'],['Espelho d\'água','em frente ao Congresso','Congresso Nacional']],
+'Palácio do Planalto':[['Rampa presidencial','na fachada','Palácio do Planalto'],['Parlatório','a sacada sobre a rampa','Palácio do Planalto']],
+'Praça dos Três Poderes':[['Os Candangos','as duas figuras de bronze, homenagem aos trabalhadores','Os Candangos, Praça dos Três Poderes'],['Panteão da Pátria','prédio branco em forma de pomba','Panteão da Pátria, Brasília'],['Pombal','a escultura de concreto em forma de pregador','Pombal, Praça dos Três Poderes'],['Mastro da Bandeira','a bandeira gigante do Brasil','Mastro da Bandeira, Praça dos Três Poderes'],['Museu da Cidade','com a cabeça de JK esculpida na fachada','Museu Histórico de Brasília'],['Espaço Lúcio Costa','maquete do Plano Piloto, no subsolo (pode estar fechado)','Espaço Lúcio Costa, Brasília'],['Casa de Chá','pequena construção sob a praça','Casa de Chá, Praça dos Três Poderes']],
+'STF':[['Estátua A Justiça','mulher sentada com a espada, em frente; pode estar coberta pelas obras','Supremo Tribunal Federal, Brasília']],
+'Palácio da Alvorada':[['Colunas do Alvorada','o símbolo de Brasília','Palácio da Alvorada'],['Escultura As Iaras','no espelho d\'água, se der para ver do portão','Palácio da Alvorada'],['Capela do Alvorada','pequena capela ao lado do palácio','Palácio da Alvorada']],
+'Ponte JK (orla)':[['Os três arcos','a melhor foto é da orla','Ponte JK, Brasília'],['Calçadão da orla','deck e restaurantes','Orla da Ponte JK, Brasília']],
+'Santuário Dom Bosco':[['Vitrais azuis','por dentro, cobrem as paredes','Santuário Dom Bosco'],['Lustre de cristal','no centro da nave','Santuário Dom Bosco']],
+'Pontão do Lago Sul':[['Pôr do sol sobre o lago','por volta de 18h30','Pontão do Lago Sul'],['Calçadão e deck','bares e restaurantes','Pontão do Lago Sul']]};
+const SUBS=Object.entries(VER).flatMap(([k,v])=>v.map(x=>k+' › '+x[0]));
 const STOPS=flow.filter(x=>x.s),TOTAL=STOPS.length,RIDES=flow.filter(x=>x.r).length;
 const KEY='bsb3011';let done={};
 try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){}
@@ -109,7 +139,7 @@ function link(href,text,cls){const a=el('a',cls,text);a.href=href;a.target='_bla
 function copy(text,label){const b=el('button','',label);b.onclick=()=>{try{navigator.clipboard.writeText(text).then(()=>b.textContent='✓ Copiado',()=>b.textContent='Toque no endereço para copiar')}catch(x){b.textContent='Toque no endereço para copiar'}};return b}
 function ride(x){const d=A[x.r],c=el('div','ride');
 c.append(el('strong','','🚗 UBER '+x.n+' de '+RIDES),el('span','','Para: '+d[0]),el('div','addr',d[1]),copy(d[1],'Copiar endereço do destino'),link(uber(d),'Abrir o Uber'),el('em','','Saindo de: '+x.de+' · '+x.t));return c}
-function count(){const n=STOPS.filter(x=>done[x.s[0]]).length;const bar=document.getElementById('bar');bar.max=TOTAL;bar.value=n;document.getElementById('count').textContent=n+' de '+TOTAL+' vistos'}
+function count(){const n=STOPS.filter(x=>done[x.s[0]]).length;const bar=document.getElementById('bar');bar.max=TOTAL;bar.value=n;document.getElementById('count').textContent=n+' de '+TOTAL+' lugares · '+SUBS.filter(k=>done[k]).length+' de '+SUBS.length+' detalhes'}
 let i=0;
 flow.forEach(x=>{
 if(x.h)return list.append(el('h2','',x.h));
@@ -121,12 +151,18 @@ const c=el('div','card stop'+(pass?' pass':'')+(done[n]?' done':''));
 const l=el('label'),cb=el('input');cb.type='checkbox';cb.checked=!!done[n];
 const box=el('div');box.append(el('b','',(++i)+'. '+n));
 if(pass)box.append(el('span','tag','DE PASSAGEM · a caminho de: '+to));
-box.append(el('small','',(w?'🚶 A pé: '+w:'🚗 Chegada de Uber')+' · chega ~'+at),el('small','','⏱️ Fique: '+st));
+box.append(el('small','',(w?'🚶 A pé: '+w:'🚗 Chegada de Uber')+' · chega ~'+at),el('small','','⏱️ Fique: '+st));if(VER[n])box.append(el('small','cnt','👀 Ver aqui: '+VER[n].map(x=>x[0]).join(', ')));
 l.append(cb,box);
 cb.onchange=()=>{done[n]=cb.checked;c.classList.toggle('done',cb.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}count()};
 const bt=el('div','btns');
 bt.append(w?link(M+e(q),'🚶 Navegar a pé até aqui'):link('https://www.google.com/maps/search/?api=1&query='+e(q),'📍 Ver no Maps'));
-c.append(l,el('p','',d),bt);list.append(c)});
+c.append(l,el('p','',d));
+const v=VER[n];if(v){const vb=el('div','ver');vb.append(el('div','vh','👀 NÃO PASSE DIRETO: veja aqui'));
+v.forEach(([sn,sh,sq])=>{const key=n+' › '+sn,row=el('label','vi'),sc=el('input');sc.type='checkbox';sc.checked=!!done[key];
+const t=el('div');t.append(el('b','',sn),el('small','',sh));
+sc.onchange=()=>{done[key]=sc.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}count()};
+row.append(sc,t,link('https://www.google.com/maps/search/?api=1&query='+e(sq),'📍'));vb.append(row)});c.append(vb)}
+c.append(bt);list.append(c)});
 count();
 document.getElementById('next').onclick=()=>{const c=document.querySelector('.stop:not(.done)');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
