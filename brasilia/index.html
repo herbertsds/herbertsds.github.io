@@ -67,6 +67,8 @@ small.cnt{color:#b06a00;font-weight:700;font-size:14px}
 .ph img{width:100%;height:190px;object-fit:cover;border-radius:10px;display:block;margin-top:8px;background:#ddd}
 .ph a{display:block;flex:none;background:none;color:var(--mut);font-weight:400;font-size:13px;padding:6px 0;text-align:left}
 .pass .ph img{height:140px}
+.vi img{width:100%;height:120px;object-fit:cover;border-radius:8px;margin-top:6px;display:block}
+.vi .bt2{display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
 <body>
@@ -145,6 +147,8 @@ const t=FOTO[n];if(!t||typeof fetch==='undefined')return;
 const im=el('img');im.alt=n;im.loading='lazy';im.src=src.replace(/\/\d+px-/,'/640px-');im.onerror=()=>{im.onerror=null;im.src=src};
 const cap=link((j.content_urls&&j.content_urls.mobile&&j.content_urls.mobile.page)||'https://pt.wikipedia.org/wiki/'+e(a),'📷 Foto: Wikipédia · toque para mais fotos no Google');cap.href=g.href;
 ph.replaceChildren(im,cap);return}catch(x){}}})()}
+const SUBFOTO={'Rodoviária do Plano Piloto':'Rodoviária_do_Plano_Piloto','Centro de Convenções Ulysses Guimarães':'Centro_de_Convenções_Ulysses_Guimarães','Planetário de Brasília':'Planetário_de_Brasília','Ginásio Nilson Nelson':'Ginásio_Nilson_Nelson','Praça do Cruzeiro':'Praça_do_Cruzeiro','Os Candangos':'Os_Candangos','Panteão da Pátria':'Panteão_da_Pátria_e_da_Liberdade_Tancredo_Neves','Museu da Cidade':'Museu_Histórico_de_Brasília','Espaço Lúcio Costa':'Espaço_Lúcio_Costa','Feira da Torre':'Feira_da_Torre_de_TV'};
+function subfoto(a,n,box){if(typeof fetch==='undefined')return;fetch('https://pt.wikipedia.org/api/rest_v1/page/summary/'+e(a)).then(r=>r.ok?r.json():null).then(j=>{const src=j&&j.thumbnail&&j.thumbnail.source;if(!src)return;const im=el('img');im.alt=n;im.loading='lazy';im.src=src.replace(/\/\d+px-/,'/480px-');im.onerror=()=>{im.onerror=null;im.src=src};box.append(im)}).catch(()=>{})}
 const SUBS=Object.entries(VER).flatMap(([k,v])=>v.map(x=>k+' › '+x[0]));
 const STOPS=flow.filter(x=>x.s),TOTAL=STOPS.length,RIDES=flow.filter(x=>x.r).length;
 const KEY='bsb3011';let done={};
@@ -177,7 +181,7 @@ const v=VER[n];if(v){const vb=el('div','ver');vb.append(el('div','vh','👀 NÃO
 v.forEach(([sn,sh,sq])=>{const key=n+' › '+sn,row=el('label','vi'),sc=el('input');sc.type='checkbox';sc.checked=!!done[key];
 const t=el('div');t.append(el('b','',sn),el('small','',sh));
 sc.onchange=()=>{done[key]=sc.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}count()};
-row.append(sc,t,link('https://www.google.com/maps/search/?api=1&query='+e(sq),'📍'));vb.append(row)});body.append(vb)}
+if(SUBFOTO[sn])subfoto(SUBFOTO[sn],sn,t);const b2=el('div','bt2');b2.append(link('https://www.google.com/search?tbm=isch&q='+e(sn.replace(/, se estiver aberta/,'')+' '+n.replace(' (orla)','')+' Brasília'),'📷'),link('https://www.google.com/maps/search/?api=1&query='+e(sq),'📍'));row.append(sc,t,b2);vb.append(row)});body.append(vb)}
 body.append(bt);list.append(c)});
 count();
 document.getElementById('next').onclick=()=>{const c=document.querySelector('.stop:not(.done)');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
