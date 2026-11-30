@@ -64,6 +64,9 @@ small.cnt{color:#b06a00;font-weight:700;font-size:14px}
 .done b::before{content:"✅ "}
 .done .body,.done small,.done .tag{display:none}
 .done::after{content:"Concluído · toque no nome para reabrir";display:block;font-size:12px;color:#3d7a52;margin:2px 0 0 44px}
+.ph img{width:100%;height:190px;object-fit:cover;border-radius:10px;display:block;margin-top:8px;background:#ddd}
+.ph a{display:block;flex:none;background:none;color:var(--mut);font-weight:400;font-size:13px;padding:6px 0;text-align:left}
+.pass .ph img{height:140px}
 </style>
 </head>
 <body>
@@ -135,6 +138,13 @@ const VER={
 'Ponte JK (orla)':[['Os três arcos','a melhor foto é da orla','Ponte JK, Brasília'],['Calçadão da orla','deck e restaurantes','Orla da Ponte JK, Brasília']],
 'Santuário Dom Bosco':[['Vitrais azuis','por dentro, cobrem as paredes','Santuário Dom Bosco'],['Lustre de cristal','no centro da nave','Santuário Dom Bosco']],
 'Pontão do Lago Sul':[['Pôr do sol sobre o lago','por volta de 18h30','Pontão do Lago Sul'],['Calçadão e deck','bares e restaurantes','Pontão do Lago Sul']]};
+const FOTO={'Teatro Nacional':['Teatro_Nacional_Cláudio_Santoro'],'Torre de TV e letreiro':['Torre_de_TV_de_Brasília'],'Estádio Mané Garrincha':['Estádio_Nacional_de_Brasília_Mané_Garrincha'],'Palácio do Buriti':['Palácio_do_Buriti'],'Memorial dos Povos Indígenas':['Memorial_dos_Povos_Indígenas'],'Memorial JK':['Memorial_JK'],'Museu Nacional':['Museu_Nacional_Honestino_Guimarães','Museu_Nacional_da_República'],'Biblioteca Nacional':['Biblioteca_Nacional_de_Brasília'],'Catedral':['Catedral_Metropolitana_de_Brasília'],'Esplanada dos Ministérios':['Esplanada_dos_Ministérios'],'Itamaraty':['Palácio_Itamaraty'],'Palácio da Justiça':['Palácio_da_Justiça_(Brasília)'],'Congresso Nacional':['Palácio_do_Congresso_Nacional','Congresso_Nacional_do_Brasil'],'Palácio do Planalto':['Palácio_do_Planalto'],'Praça dos Três Poderes':['Praça_dos_Três_Poderes'],'STF':['Palácio_do_Supremo_Tribunal_Federal'],'Palácio da Alvorada':['Palácio_da_Alvorada'],'Ponte JK (orla)':['Ponte_Juscelino_Kubitschek'],'Santuário Dom Bosco':['Santuário_Dom_Bosco'],'Pontão do Lago Sul':['Pontão_do_Lago_Sul']};
+function foto(n,ph){const g=link('https://www.google.com/search?tbm=isch&q='+e(n.replace(' (orla)','')+' Brasília'),'📷 Ver fotos de '+n+' (Google Imagens)');ph.append(g);
+const t=FOTO[n];if(!t||typeof fetch==='undefined')return;
+(async()=>{for(const a of t){try{const r=await fetch('https://pt.wikipedia.org/api/rest_v1/page/summary/'+e(a));if(!r.ok)continue;const j=await r.json();const src=(j.thumbnail||{}).source;if(!src)continue;
+const im=el('img');im.alt=n;im.loading='lazy';im.src=src.replace(/\/\d+px-/,'/640px-');im.onerror=()=>{im.onerror=null;im.src=src};
+const cap=link((j.content_urls&&j.content_urls.mobile&&j.content_urls.mobile.page)||'https://pt.wikipedia.org/wiki/'+e(a),'📷 Foto: Wikipédia · toque para mais fotos no Google');cap.href=g.href;
+ph.replaceChildren(im,cap);return}catch(x){}}})()}
 const SUBS=Object.entries(VER).flatMap(([k,v])=>v.map(x=>k+' › '+x[0]));
 const STOPS=flow.filter(x=>x.s),TOTAL=STOPS.length,RIDES=flow.filter(x=>x.r).length;
 const KEY='bsb3011';let done={};
@@ -162,7 +172,7 @@ l.append(cb,box);
 cb.onchange=()=>{done[n]=cb.checked;c.classList.toggle('done',cb.checked);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}count()};
 const bt=el('div','btns');
 bt.append(w?link(M+e(q),'🚶 Navegar a pé até aqui'):link('https://www.google.com/maps/search/?api=1&query='+e(q),'📍 Ver no Maps'));
-const body=el('div','body');c.append(l,body);body.append(el('p','',d));
+const body=el('div','body');c.append(l,body);const ph=el('div','ph');body.append(ph);foto(n,ph);body.append(el('p','',d));
 const v=VER[n];if(v){const vb=el('div','ver');vb.append(el('div','vh','👀 NÃO PASSE DIRETO: veja aqui'));
 v.forEach(([sn,sh,sq])=>{const key=n+' › '+sn,row=el('label','vi'),sc=el('input');sc.type='checkbox';sc.checked=!!done[key];
 const t=el('div');t.append(el('b','',sn),el('small','',sh));
